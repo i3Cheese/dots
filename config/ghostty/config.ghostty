@@ -1,2 +1,3 @@
 theme = Gruvbox Dark
 confirm-close-surface = false
+initial-command = /bin/zsh -lc 'tmux attach || tmux new'
