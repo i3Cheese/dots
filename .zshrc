@@ -127,6 +127,31 @@ export NNN_FIFO="/tmp/nnn.fifo"
 (( $+commands[pbcopy] )) && alias copy=pbcopy
 (( $+commands[xclip] )) && alias copy="xclip -selection clipboard -i"
 
+function git_current_ref() {
+    local ref
+    if ref=$(command git symbolic-ref --quiet HEAD 2>/dev/null); then
+        ref=${ref#refs/heads/}
+    elif [[ $? == 1 ]]; then
+        # Git returns 1 for a detached HEAD.
+        ref=$(command git describe --tags --exact-match HEAD 2>/dev/null) \
+          || ref=$(command git rev-parse --short HEAD 2>/dev/null) \
+          || return 1
+    else
+        return 1
+    fi
+    print -r -- "$ref"
+}
+
+function copy_git_ref() {
+    local ref
+    ref=$(git_current_ref) || {
+        print -u2 -- 'No Git ref found.'
+        return 1
+    }
+    print -rn -- "$ref" | copy
+}
+alias gcopy=copy_git_ref
+
 
 # save screenshot
 function pss () {
