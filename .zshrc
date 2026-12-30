@@ -85,6 +85,7 @@ plugins=(git fzf fancy-ctrl-z colored-man-pages web-search)
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
+export LESS="--no-init --quit-if-one-screen -R"
 
 # export MANPATH="/usr/local/man:$MANPATH"
 
